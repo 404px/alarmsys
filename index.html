@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>3D 반도체 회사 타이쿤 프로</title>
+    <title>3D 반도체 회사 타이쿤 프로 (리마스터)</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
@@ -231,7 +231,7 @@
             <div id="hud-market-pill" class="kpi-pill rounded-xl px-2.5 py-1.5 border border-emerald-400/40">
                 <div class="text-[9px] font-bold text-slate-400 leading-none uppercase tracking-wider">경기 / 고지서</div>
                 <div class="flex items-center gap-1.5 leading-tight">
-                    <span id="hud-market-text" class="text-xs font-black text-emerald-300">📈 호황 ×1.3</span>
+                    <span id="hud-market-text" class="text-xs font-black text-emerald-300">⚖️ 안정기 ×1.0</span>
                     <span id="hud-bill-text" class="text-[10px] font-black text-amber-300">⚡45s</span>
                 </div>
             </div>
@@ -247,101 +247,106 @@
         </div>
     </header>
 
-    <!-- Left Unified Status Rail -->
-    <div class="fixed left-3 top-24 sm:top-20 flex flex-col gap-2 z-40 pointer-events-auto w-48 sm:w-52">
-        <!-- Beginner Free 10-Pull Quick CTA -->
-        <button id="mini-beginner-btn" class="ui-btn rounded-2xl px-3 py-2.5 bg-gradient-to-r from-pink-600 via-fuchsia-600 to-amber-500 text-white border border-amber-200/70 shadow-[0_0_24px_rgba(236,72,153,0.5)] flex items-center gap-2 text-left">
-            <span class="text-xl animate-bounce">🎁</span>
-            <div class="min-w-0 flex-1">
-                <div class="text-[10px] font-black text-amber-200 leading-none">초보자 한정 혜택</div>
-                <div class="text-xs font-black text-white mt-0.5 truncate">무료 10연차 채용!</div>
-            </div>
-            <span class="px-1.5 py-0.5 rounded bg-white text-pink-600 text-[9px] font-black">FREE</span>
+    <!-- Left Unified Status Rail (Collapsible on Mobile + Scroll Safe) -->
+    <div class="fixed left-3 top-[116px] sm:top-20 flex flex-col gap-2 z-40 pointer-events-auto max-h-[calc(100vh-195px)] sm:max-h-[calc(100vh-110px)]">
+        <!-- Mobile Toggle Button -->
+        <button id="btn-rail-toggle" class="sm:hidden cmd-bar ui-btn rounded-xl px-3 py-1.5 text-[11px] font-black text-cyan-300 flex items-center gap-1.5 w-fit border border-cyan-400/40 shadow-lg">
+            <span>📊 상태 패널</span>
+            <span id="rail-toggle-arrow">▾</span>
+            <span id="rail-toggle-alert" class="hidden w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
         </button>
 
-        <!-- Grand Ending Progress Tracker -->
-        <button id="mini-ending-btn" class="cmd-bar ui-btn rounded-2xl px-3 py-2 flex items-center gap-2 text-left hover:border-amber-400/80 border border-amber-400/35">
-            <span class="text-lg">🏆</span>
-            <div class="flex-1 min-w-0">
-                <div class="flex items-center justify-between text-[10px] font-black text-amber-300 leading-none">
-                    <span id="mini-ending-title">엔딩 목표</span>
-                    <span id="mini-ending-pct">0%</span>
+        <div id="left-status-rail" class="hidden sm:flex flex-col gap-2 w-48 sm:w-52 overflow-y-auto no-scrollbar pb-2">
+            <!-- Beginner Free 10-Pull Quick CTA -->
+            <button id="mini-beginner-btn" class="ui-btn rounded-2xl px-3 py-2.5 bg-gradient-to-r from-pink-600 via-fuchsia-600 to-amber-500 text-white border border-amber-200/70 shadow-[0_0_24px_rgba(236,72,153,0.5)] flex items-center gap-2 text-left shrink-0">
+                <span class="text-xl animate-bounce">🎁</span>
+                <div class="min-w-0 flex-1">
+                    <div class="text-[10px] font-black text-amber-200 leading-none">초보자 한정 혜택</div>
+                    <div class="text-xs font-black text-white mt-0.5 truncate">무료 10연차 채용!</div>
                 </div>
-                <div class="w-full h-1.5 bg-slate-700 rounded-full overflow-hidden mt-1.5">
-                    <div id="mini-ending-bar" class="h-full bg-gradient-to-r from-amber-400 via-pink-500 to-cyan-400 transition-all duration-300" style="width:0%"></div>
-                </div>
-                <div id="mini-ending-sub" class="text-[9px] font-bold text-slate-300 mt-1 truncate">캐릭터 0/24 · 시설 0/7 MAX</div>
-            </div>
-        </button>
+                <span class="px-1.5 py-0.5 rounded bg-white text-pink-600 text-[9px] font-black">FREE</span>
+            </button>
 
-        <!-- Diamond Lab + Overdrive Card -->
-        <div class="cmd-bar rounded-2xl p-2 border border-cyan-400/35 space-y-1.5">
-            <button id="mini-gem-btn" class="w-full ui-btn flex items-center gap-2 text-left">
-                <span class="text-lg">💎</span>
+            <!-- Grand Ending Progress Tracker -->
+            <button id="mini-ending-btn" class="cmd-bar ui-btn rounded-2xl px-3 py-2 flex items-center gap-2 text-left hover:border-amber-400/80 border border-amber-400/35 shrink-0">
+                <span class="text-lg">🏆</span>
                 <div class="flex-1 min-w-0">
-                    <div class="flex items-center justify-between text-[10px] font-black text-cyan-300 leading-none">
-                        <span id="mini-gem-label">보석 가공소</span>
-                        <span id="mini-gem-timer">01:00</span>
+                    <div class="flex items-center justify-between text-[10px] font-black text-amber-300 leading-none">
+                        <span id="mini-ending-title">엔딩 목표</span>
+                        <span id="mini-ending-pct">0%</span>
                     </div>
                     <div class="w-full h-1.5 bg-slate-700 rounded-full overflow-hidden mt-1.5">
-                        <div id="mini-gem-bar" class="h-full bg-gradient-to-r from-cyan-400 to-fuchsia-400 transition-all duration-150" style="width:0%"></div>
+                        <div id="mini-ending-bar" class="h-full bg-gradient-to-r from-amber-400 via-pink-500 to-cyan-400 transition-all duration-300" style="width:0%"></div>
                     </div>
+                    <div id="mini-ending-sub" class="text-[9px] font-bold text-slate-300 mt-1 truncate">캐릭터 0/24 · 시설 0/7 MAX</div>
                 </div>
             </button>
-            <button id="btn-gem-overdrive" class="w-full ui-btn rounded-xl py-1 px-2 text-[10px] font-black bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-slate-950 hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed">
-                ⚡ 다이아 3배 가속 (30s)
+
+            <!-- Diamond Lab + Overdrive Card -->
+            <div class="cmd-bar rounded-2xl p-2 border border-cyan-400/35 space-y-1.5 shrink-0">
+                <button id="mini-gem-btn" class="w-full ui-btn flex items-center gap-2 text-left">
+                    <span class="text-lg">💎</span>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between text-[10px] font-black text-cyan-300 leading-none">
+                            <span id="mini-gem-label">보석 가공소</span>
+                            <span id="mini-gem-timer">01:00</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-slate-700 rounded-full overflow-hidden mt-1.5">
+                            <div id="mini-gem-bar" class="h-full bg-gradient-to-r from-cyan-400 to-fuchsia-400 transition-all duration-150" style="width:0%"></div>
+                        </div>
+                    </div>
+                </button>
+                <button id="btn-gem-overdrive" class="w-full ui-btn rounded-xl py-1 px-2 text-[10px] font-black bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-slate-950 hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed">
+                    ⚡ 다이아 3배 가속 (30s)
+                </button>
+            </div>
+
+            <!-- Economy & Utility Bill Monitor Card -->
+            <div id="mini-econ-card" class="cmd-bar rounded-2xl px-3 py-2 border border-amber-400/40 space-y-1 shrink-0">
+                <div class="flex items-center justify-between text-[10px] font-black leading-none">
+                    <span id="mini-market-badge" class="text-sky-300">⚖️ 안정기</span>
+                    <span id="mini-market-timer" class="text-slate-400">45s</span>
+                </div>
+                <div class="flex items-center justify-between text-[10px] font-bold text-slate-300">
+                    <span>⚡ 전기·원자재비</span>
+                    <span id="mini-bill-info" class="text-amber-300 font-black">₩0 (45s)</span>
+                </div>
+                <div id="mini-safe-badge" class="hidden text-[9px] font-black text-emerald-300 bg-emerald-950/70 rounded px-1.5 py-0.5 text-center">
+                    🛡️ 초반 불황 보호 구간
+                </div>
+                <div id="mini-penalty-warn" class="hidden text-[9px] font-black text-rose-300 bg-rose-950/70 rounded px-1.5 py-0.5 text-center animate-pulse">
+                    ⚠️ 미납 전력제한 (-30%)
+                </div>
+            </div>
+
+            <!-- Orbital Gem Satellite Receiver -->
+            <button id="mini-sat-btn" class="cmd-bar ui-btn rounded-2xl px-3 py-2 flex items-center gap-2 text-left border border-fuchsia-400/45 hover:border-fuchsia-300 shrink-0">
+                <span class="text-lg">🛰️</span>
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between text-[10px] font-black text-fuchsia-300 leading-none">
+                        <span>궤도 보석 위성</span>
+                        <span id="mini-sat-timer">수신 가능!</span>
+                    </div>
+                    <div id="mini-sat-desc" class="text-[10px] font-bold text-slate-200 mt-0.5 truncate">클릭하여 💎 보석 수신</div>
+                </div>
+            </button>
+
+            <!-- Mini Quest Card -->
+            <button id="mini-quest-btn" class="cmd-bar ui-btn rounded-2xl px-3 py-2 flex items-center gap-2 text-left hover:border-sky-400/70 shrink-0">
+                <span class="text-lg">📋</span>
+                <div class="flex-1 min-w-0">
+                    <div class="text-[10px] font-black text-sky-300 leading-none">퀘스트 & 보석 납품</div>
+                    <div id="mini-quest-text" class="text-[11px] font-bold text-slate-200 mt-0.5 truncate">퀘스트 확인</div>
+                </div>
+                <span id="mini-quest-badge" class="hidden min-w-[20px] h-5 px-1 rounded-full bg-rose-500 text-white text-[10px] font-black flex items-center justify-center animate-pulse">!</span>
+            </button>
+
+            <!-- Yield Maintenance Alert -->
+            <button id="mini-maint-btn" class="hidden ui-btn rounded-2xl px-3 py-2 flex items-center gap-2 text-left bg-rose-600/95 border border-rose-300 text-white shadow-lg animate-pulse shrink-0">
+                <span class="text-base">🛠️</span>
+                <div class="text-[11px] font-black leading-tight">수율 하락! 점검<br><span class="text-[9px] text-amber-200">보너스 💎+50 지급</span></div>
             </button>
         </div>
-
-        <!-- Economy & Utility Bill Monitor Card -->
-        <div id="mini-econ-card" class="cmd-bar rounded-2xl px-3 py-2 border border-amber-400/40 space-y-1">
-            <div class="flex items-center justify-between text-[10px] font-black leading-none">
-                <span id="mini-market-badge" class="text-emerald-300">📈 반도체 호황기</span>
-                <span id="mini-market-timer" class="text-slate-400">45s</span>
-            </div>
-            <div class="flex items-center justify-between text-[10px] font-bold text-slate-300">
-                <span>⚡ 전기·원자재비</span>
-                <span id="mini-bill-info" class="text-amber-300 font-black">₩0 (45s)</span>
-            </div>
-            <div class="flex items-center justify-between text-[10px] font-bold text-slate-300">
-                <span id="mini-tax-label">🏛️ 법인세 (15%)</span>
-                <span id="mini-tax-info" class="text-rose-300 font-black">₩0 (60s)</span>
-            </div>
-            <div id="mini-penalty-warn" class="hidden text-[9px] font-black text-rose-300 bg-rose-950/70 rounded px-1.5 py-0.5 text-center animate-pulse">
-                ⚠️ 미납 전력제한 (-30%)
-            </div>
-            <div id="mini-tax-penalty-warn" class="hidden text-[9px] font-black text-amber-200 bg-rose-900/80 rounded px-1.5 py-0.5 text-center animate-pulse">
-                🚨 세금 체납 조사 (-25%)
-            </div>
-        </div>
-
-        <!-- Orbital Gem Satellite Receiver (Repeatable Free Gem Supply) -->
-        <button id="mini-sat-btn" class="cmd-bar ui-btn rounded-2xl px-3 py-2 flex items-center gap-2 text-left border border-fuchsia-400/45 hover:border-fuchsia-300">
-            <span class="text-lg">🛰️</span>
-            <div class="flex-1 min-w-0">
-                <div class="flex items-center justify-between text-[10px] font-black text-fuchsia-300 leading-none">
-                    <span>궤도 보석 위성</span>
-                    <span id="mini-sat-timer">수신 가능!</span>
-                </div>
-                <div id="mini-sat-desc" class="text-[10px] font-bold text-slate-200 mt-0.5 truncate">클릭하여 💎 보석 수신</div>
-            </div>
-        </button>
-
-        <!-- Mini Quest Card -->
-        <button id="mini-quest-btn" class="cmd-bar ui-btn rounded-2xl px-3 py-2 flex items-center gap-2 text-left hover:border-sky-400/70">
-            <span class="text-lg">📋</span>
-            <div class="flex-1 min-w-0">
-                <div class="text-[10px] font-black text-sky-300 leading-none">퀘스트 & 엔딩</div>
-                <div id="mini-quest-text" class="text-[11px] font-bold text-slate-200 mt-0.5 truncate">퀘스트 확인</div>
-            </div>
-            <span id="mini-quest-badge" class="hidden min-w-[20px] h-5 px-1 rounded-full bg-rose-500 text-white text-[10px] font-black flex items-center justify-center animate-pulse">!</span>
-        </button>
-
-        <!-- Yield Maintenance Alert (Rewards +50 Gems!) -->
-        <button id="mini-maint-btn" class="hidden ui-btn rounded-2xl px-3 py-2 flex items-center gap-2 text-left bg-rose-600/95 border border-rose-300 text-white shadow-lg animate-pulse">
-            <span class="text-base">🛠️</span>
-            <div class="text-[11px] font-black leading-tight">수율 하락! 점검<br><span class="text-[9px] text-amber-200">보너스 💎+50 지급</span></div>
-        </button>
     </div>
 
     <!-- Bottom Facility Inspector Bar -->
@@ -370,7 +375,7 @@
             <button data-tab="roster" class="dock-btn ui-btn px-3 sm:px-3.5 py-2 rounded-xl text-xs font-black whitespace-nowrap">📖 도감/로스터</button>
             <button data-tab="enhance" class="dock-btn ui-btn px-3 sm:px-3.5 py-2 rounded-xl text-xs font-black whitespace-nowrap">⚡ 코어 강화</button>
             <button data-tab="quests" class="dock-btn ui-btn px-3 sm:px-3.5 py-2 rounded-xl text-xs font-black whitespace-nowrap">
-                📋 퀘스트/엔딩
+                📋 퀘스트/보석납품
                 <span id="dock-quest-badge" class="hidden ml-1 px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[9px] font-black">0</span>
             </button>
         </nav>
@@ -493,6 +498,30 @@
         </div>
     </div>
 
+    <!-- Offline Earnings Modal -->
+    <div id="offline-overlay" class="fixed inset-0 bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-3 z-[110] hidden">
+        <div class="glass-dark rounded-3xl w-full max-w-sm p-6 text-center text-white border border-cyan-400/50 space-y-4 shadow-2xl">
+            <div class="text-4xl">🌙</div>
+            <div>
+                <h3 class="font-black text-lg text-cyan-300">오프라인 자동 가동 정산</h3>
+                <p id="offline-time" class="text-xs font-bold text-slate-300 mt-1">부재 중 0분 동안 클린룸이 자동 가동되었습니다.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+                <div class="bg-white/10 rounded-2xl p-3 border border-emerald-400/30">
+                    <div class="text-[10px] font-bold text-slate-400">오프라인 자금 (50%)</div>
+                    <div id="offline-cash" class="text-base font-black text-emerald-300 mt-0.5">+₩0</div>
+                </div>
+                <div class="bg-white/10 rounded-2xl p-3 border border-cyan-400/30">
+                    <div class="text-[10px] font-bold text-slate-400">보석 가공소 생산</div>
+                    <div id="offline-gems" class="text-base font-black text-cyan-300 mt-0.5">+💎0</div>
+                </div>
+            </div>
+            <button id="btn-offline-claim" class="w-full ui-btn bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black py-3 rounded-2xl text-sm shadow-lg">
+                ✨ 수익 수령하고 복귀하기
+            </button>
+        </div>
+    </div>
+
     <!-- Grand Ending Cinematic Overlay -->
     <div id="ending-overlay" class="fixed inset-0 bg-slate-950/95 backdrop-blur-xl flex items-center justify-center p-4 z-[115] hidden overflow-y-auto">
         <canvas id="ending-space-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
@@ -561,8 +590,8 @@
         // ============================================================
         // 1. Constants, Cookie Save System (10s Autosave), Audio & Haptics
         // ============================================================
-        const SAVE_KEY = 'semicon_tycoon_3d_v8';
-        const LEGACY_KEYS = ['semicon_tycoon_3d_v7', 'semicon_tycoon_3d_v6'];
+        const SAVE_KEY = 'semicon_tycoon_3d_v9';
+        const LEGACY_KEYS = ['semicon_tycoon_3d_v8', 'semicon_tycoon_3d_v7', 'semicon_tycoon_3d_v6'];
         const DIAMOND_LAB_MAX_LV = 200;
         const DIAMOND_LAB_STEP = 10;
         const FACILITY_HARD_CAP = 150;
@@ -570,8 +599,10 @@
         const GEM_OVERDRIVE_DUR = 30;
         const GEM_OVERDRIVE_CD = 90;
         const BILL_CYCLE_SEC = 45;
-        const TAX_CYCLE_SEC = 60;
         const SAT_CYCLE_SEC = 45;
+        const EARLY_SAFE_SEC = 180; // 초반 3분 또는 180nm 구간 불황 보호
+        const OFFLINE_MIN_SEC = 60;
+        const OFFLINE_MAX_SEC = 8 * 3600; // 최대 8시간 오프라인 수익 정산
 
         // Market Economy Cycle (Includes Harsh Semiconductor Recessions)
         const MARKET_PHASES = [
@@ -722,15 +753,24 @@
             if (el) el.addEventListener('click', handler);
         }
 
+        // Extended Number Formatter (Up to Dc + Scientific Notation)
+        const NUM_SUFFIXES = [
+            { v: 1e33, s: 'Dc' }, { v: 1e30, s: 'No' }, { v: 1e27, s: 'Oc' },
+            { v: 1e24, s: 'Sp' }, { v: 1e21, s: 'Sx' }, { v: 1e18, s: 'Qi' },
+            { v: 1e15, s: 'Qa' }, { v: 1e12, s: 'T' },  { v: 1e9,  s: 'B' },
+            { v: 1e6,  s: 'M' },  { v: 1e3,  s: 'K' }
+        ];
+
         function formatNum(n) {
             if (!isFinite(n)) return '0';
             if (n < 0) return '-' + formatNum(-n);
-            if (n >= 1e18) return (n / 1e18).toFixed(2) + 'Qi';
-            if (n >= 1e15) return (n / 1e15).toFixed(2) + 'Qa';
-            if (n >= 1e12) return (n / 1e12).toFixed(2) + 'T';
-            if (n >= 1e9) return (n / 1e9).toFixed(2) + 'B';
-            if (n >= 1e6) return (n / 1e6).toFixed(2) + 'M';
-            if (n >= 1e3) return (n / 1e3).toFixed(1) + 'K';
+            if (n >= 1e36) return n.toExponential(2);
+            for (let i = 0; i < NUM_SUFFIXES.length; i++) {
+                const it = NUM_SUFFIXES[i];
+                if (n >= it.v) {
+                    return (n / it.v).toFixed(it.v >= 1e6 ? 2 : 1) + it.s;
+                }
+            }
             return Math.floor(n).toLocaleString();
         }
 
@@ -802,16 +842,24 @@
         };
 
         // ============================================================
-        // 2. Game Data Tables (Expanded Quests & Gem Export Contracts)
+        // 2. Game Data Tables (Rebalanced Cost Curve & Milestone Bonuses)
         // ============================================================
         const FACILITIES = [
-            { id: 'wafer', name: '실리콘 웨이퍼 랩', icon: '💿', baseCost: 180, costMult: 1.45, baseCps: 12, upkeep: 3, color: '#0284c7', pos: [-9, -4] },
-            { id: 'photo', name: 'EUV 노광 클린룸', icon: '🔬', baseCost: 1100, costMult: 1.48, baseCps: 65, upkeep: 16, color: '#6366f1', pos: [-3, -4], laser: true },
-            { id: 'etch', name: '플라즈마 식각 라인', icon: '⚡', baseCost: 5800, costMult: 1.50, baseCps: 310, upkeep: 78, color: '#8b5cf6', pos: [3, -4] },
-            { id: 'pack', name: 'HBM 패키징 허브', icon: '🧩', baseCost: 29000, costMult: 1.52, baseCps: 1450, upkeep: 350, color: '#ec4899', pos: [9, -4] },
-            { id: 'rnd', name: '양자 R&D 센터', icon: '🧠', baseCost: 145000, costMult: 1.55, baseCps: 6800, upkeep: 1500, color: '#14b8a6', pos: [-6, 4] },
-            { id: 'ai_fab', name: 'AI 자동화 메가팹', icon: '🏭', baseCost: 780000, costMult: 1.58, baseCps: 34000, upkeep: 7200, color: '#f59e0b', pos: [6, 4], laser: true },
-            { id: 'gem_lab', name: '보석 가공소 (CVD 다이아 랩)', icon: '💎', baseCost: 350000, costMult: 3.1, baseCps: 0, upkeep: 0, color: '#06b6d4', pos: [0, 4], isGemLab: true }
+            { id: 'wafer', name: '실리콘 웨이퍼 랩', icon: '💿', baseCost: 180, costMult: 1.15, baseCps: 12, upkeep: 2.5, color: '#0284c7', pos: [-9, -4] },
+            { id: 'photo', name: 'EUV 노광 클린룸', icon: '🔬', baseCost: 1100, costMult: 1.16, baseCps: 65, upkeep: 14, color: '#6366f1', pos: [-3, -4], laser: true },
+            { id: 'etch', name: '플라즈마 식각 라인', icon: '⚡', baseCost: 5800, costMult: 1.17, baseCps: 310, upkeep: 68, color: '#8b5cf6', pos: [3, -4] },
+            { id: 'pack', name: 'HBM 패키징 허브', icon: '🧩', baseCost: 29000, costMult: 1.18, baseCps: 1450, upkeep: 310, color: '#ec4899', pos: [9, -4] },
+            { id: 'rnd', name: '양자 R&D 센터', icon: '🧠', baseCost: 145000, costMult: 1.19, baseCps: 6800, upkeep: 1350, color: '#14b8a6', pos: [-6, 4] },
+            { id: 'ai_fab', name: 'AI 자동화 메가팹', icon: '🏭', baseCost: 780000, costMult: 1.20, baseCps: 34000, upkeep: 6500, color: '#f59e0b', pos: [6, 4], laser: true },
+            { id: 'gem_lab', name: '보석 가공소 (CVD 다이아 랩)', icon: '💎', baseCost: 350000, costMult: 2.35, baseCps: 0, upkeep: 0, color: '#06b6d4', pos: [0, 4], isGemLab: true }
+        ];
+
+        // 시설 레벨 구간 돌파 보너스 (Lv.150 트루 엔딩까지 쾌적한 성장 곡선 제공)
+        const FACILITY_MILESTONES = [
+            { lv: 25, mult: 2 },
+            { lv: 50, mult: 4 },
+            { lv: 100, mult: 10 },
+            { lv: 150, mult: 25 }
         ];
 
         const PROCESS_NODES = [
@@ -827,20 +875,17 @@
 
         // 28 Milestone Quests with Generous Gem & Ticket Rewards
         const QUEST_DEFS = [
-            // Facility Growth
             { id: 'q_lv10', cat: '시설', title: '총 생산 시설 레벨 10 달성', target: 10, rewardGems: 500, rewardTickets: 1, rewardCash: 6000, getVal: () => getTotalFacilityLevel() },
             { id: 'q_lv35', cat: '시설', title: '총 생산 시설 레벨 35 달성', target: 35, rewardGems: 1000, rewardTickets: 2, rewardCash: 55000, getVal: () => getTotalFacilityLevel() },
             { id: 'q_lv90', cat: '시설', title: '총 생산 시설 레벨 90 달성', target: 90, rewardGems: 2000, rewardTickets: 4, rewardCash: 500000, getVal: () => getTotalFacilityLevel() },
             { id: 'q_lv250', cat: '시설', title: '총 생산 시설 레벨 250 달성', target: 250, rewardGems: 4000, rewardTickets: 6, rewardCash: 10000000, getVal: () => getTotalFacilityLevel() },
             { id: 'q_lv500', cat: '시설', title: '총 생산 시설 레벨 500 달성', target: 500, rewardGems: 6500, rewardTickets: 10, rewardCash: 120000000, getVal: () => getTotalFacilityLevel() },
             { id: 'q_lv800', cat: '시설', title: '총 생산 시설 레벨 800 달성', target: 800, rewardGems: 10000, rewardTickets: 15, rewardCash: 800000000, getVal: () => getTotalFacilityLevel() },
-            // Process Nodes
             { id: 'q_node1', cat: '공정', title: '90nm 미세 공정 돌파', target: 1, rewardGems: 600, rewardTickets: 1, rewardCash: 18000, getVal: s => s.processIdx || 0 },
             { id: 'q_node2', cat: '공정', title: '45nm 미세 공정 돌파', target: 2, rewardGems: 1200, rewardTickets: 2, rewardCash: 95000, getVal: s => s.processIdx || 0 },
             { id: 'q_node4', cat: '공정', title: '14nm 핀펫 공정 돌파', target: 4, rewardGems: 2600, rewardTickets: 4, rewardCash: 2200000, getVal: s => s.processIdx || 0 },
             { id: 'q_node6', cat: '공정', title: '3nm GAA 공정 돌파', target: 6, rewardGems: 5500, rewardTickets: 8, rewardCash: 80000000, getVal: s => s.processIdx || 0 },
             { id: 'q_node7', cat: '공정', title: '1.4nm 우주 궤도 공정 돌파', target: 7, rewardGems: 9000, rewardTickets: 12, rewardCash: 500000000, getVal: s => s.processIdx || 0 },
-            // Gacha & Roster
             { id: 'q_pull10', cat: '채용', title: '캐릭터 10회 채용', target: 10, rewardGems: 750, rewardTickets: 1, rewardCash: 15000, getVal: s => s.gacha.totalPulls || 0 },
             { id: 'q_pull60', cat: '채용', title: '캐릭터 60회 채용', target: 60, rewardGems: 2200, rewardTickets: 3, rewardCash: 220000, getVal: s => s.gacha.totalPulls || 0 },
             { id: 'q_pull200', cat: '채용', title: '캐릭터 200회 채용 (천장 도전)', target: 200, rewardGems: 5500, rewardTickets: 10, rewardCash: 4000000, getVal: s => s.gacha.totalPulls || 0 },
@@ -848,19 +893,24 @@
             { id: 'q_char8', cat: '도감', title: '고유 캐릭터 8명 수집', target: 8, rewardGems: 1100, rewardTickets: 2, rewardCash: 60000, getVal: () => getOwnedCharCount() },
             { id: 'q_char16', cat: '도감', title: '고유 캐릭터 16명 수집', target: 16, rewardGems: 3000, rewardTickets: 6, rewardCash: 2000000, getVal: () => getOwnedCharCount() },
             { id: 'q_char22', cat: '도감', title: '고유 캐릭터 22명 수집', target: 22, rewardGems: 7500, rewardTickets: 12, rewardCash: 40000000, getVal: () => getOwnedCharCount() },
-            // Core Enhancement
             { id: 'q_enh5', cat: '강화', title: 'EUV 코어 +5 달성', target: 5, rewardGems: 900, rewardTickets: 2, rewardCash: 45000, getVal: s => s.coreLevel || 0 },
             { id: 'q_enh10', cat: '강화', title: 'EUV 코어 +10 달성', target: 10, rewardGems: 3000, rewardTickets: 5, rewardCash: 1800000, getVal: s => s.coreLevel || 0 },
             { id: 'q_enh15', cat: '강화', title: 'EUV 코어 최대 +15 달성', target: 15, rewardGems: 10000, rewardTickets: 15, rewardCash: 100000000, getVal: s => s.coreLevel || 0 },
-            // Diamond Lab & Satellite
             { id: 'q_gem10', cat: '보석', title: '보석 가공소 Lv.10 점프', target: 10, rewardGems: 1500, rewardTickets: 2, rewardCash: 180000, getVal: s => s.levels.gem_lab || 1 },
             { id: 'q_gem100', cat: '보석', title: '보석 가공소 Lv.100 (1초당 1보석)', target: 100, rewardGems: 6000, rewardTickets: 10, rewardCash: 30000000, getVal: s => s.levels.gem_lab || 1 },
             { id: 'q_sat3', cat: '위성', title: '궤도 보석 위성 3회 수신', target: 3, rewardGems: 1200, rewardTickets: 2, rewardCash: 60000, getVal: s => s.satClaims || 0 },
-            // Economy Survival & Tax
-            { id: 'q_tax3', cat: '세금', title: '법인세 3회 성실 납부', target: 3, rewardGems: 1200, rewardTickets: 2, rewardCash: 100000, getVal: s => s.taxesPaid || 0 },
+            { id: 'q_export3', cat: '납품', title: '웨이퍼 다이아 납품 계약 3회 체결', target: 3, rewardGems: 1500, rewardTickets: 3, rewardCash: 120000, getVal: s => s.exportCount || 0 },
             { id: 'q_bill3', cat: '경제', title: '전기세·원자재비 3회 성실 납부', target: 3, rewardGems: 1200, rewardTickets: 2, rewardCash: 80000, getVal: s => s.billsPaid || 0 },
             { id: 'q_rec2', cat: '불황', title: '반도체 불황기 2회 극복 생존', target: 2, rewardGems: 2000, rewardTickets: 4, rewardCash: 250000, getVal: s => s.recessionsSurvived || 0 },
             { id: 'q_maint3', cat: '점검', title: '긴급 수율 점검 3회 완료', target: 3, rewardGems: 800, rewardTickets: 1, rewardCash: 50000, getVal: s => s.maintCount || 0 }
+        ];
+
+        // Repeatable Wafer-to-Gem Export Contracts
+        const GEM_EXPORT_TIERS = [
+            { id: 'exp_s', name: '소형 웨이퍼 수출 계약', icon: '📦', baseCost: 15000, scale: 1.26, gems: 450, tickets: 0, desc: '자금으로 즉시 다이아 450개 수급' },
+            { id: 'exp_m', name: '글로벌 파운드리 대량 납품', icon: '🚢', baseCost: 220000, scale: 1.30, gems: 2000, tickets: 2, desc: '다이아 2,000개 + 티켓 2장' },
+            { id: 'exp_l', name: '하이퍼 AI 메가팹 독점 수출', icon: '🚀', baseCost: 4200000, scale: 1.35, gems: 9000, tickets: 6, desc: '60연차 분량 다이아 9,000개 + 티켓 6장' },
+            { id: 'exp_xl', name: '궤도 엘리베이터 양자칩 납품', icon: '🛰️', baseCost: 95000000, scale: 1.40, gems: 30000, tickets: 20, desc: '풀천장(200뽑) 분량 💎30,000 + 🎫20' }
         ];
 
         const STAFF_POOL = [
@@ -939,7 +989,7 @@
         });
 
         // ============================================================
-        // 3. Game State, Save / Load & Grand Ending Progress
+        // 3. Game State, Save / Load, Offline Earnings & Ending Progress
         // ============================================================
         function createDefaultState() {
             return {
@@ -958,12 +1008,10 @@
                 marketTimer: MARKET_PHASES[0].dur,
                 billTimer: BILL_CYCLE_SEC,
                 billsPaid: 0,
-                taxTimer: TAX_CYCLE_SEC,
-                taxesPaid: 0,
-                totalTaxPaidCash: 0,
-                taxPenaltyRem: 0,
                 recessionsSurvived: 0,
                 powerPenaltyRem: 0,
+                exportCount: 0,
+                exportTierCounts: { exp_s: 0, exp_m: 0, exp_l: 0, exp_xl: 0 },
                 maintCount: 0,
                 yieldStability: 100,
                 coreLevel: 0,
@@ -973,7 +1021,8 @@
                 quests: { claimed: {} },
                 playSeconds: 0,
                 endingCleared: false,
-                hapticEnabled: true
+                hapticEnabled: true,
+                lastSavedTimestamp: Date.now()
             };
         }
 
@@ -984,11 +1033,15 @@
         let activeEvent = null;
         let eventCooldown = 30;
         let gachaSession = null;
+        let shatterTimeoutId = null; // 가챠 스킵 시 레이스 컨디션 방지용 타이머 핸들
         let lastWhaleURResults = [];
         let currentDetailItem = null;
         let detailShowSilhouette = false;
         let endingSpaceActive = false;
         let endingSpaceState = { stars: [], exhaust: [], rocketY: 0, t: 0 };
+        let pendingOfflineReward = null;
+        let cachedClaimableCount = 0;
+        let cachedNextQuestTitle = '퀘스트 확인';
 
         function updateSaveModeBadge(pulse = false) {
             const el = document.getElementById('hud-save-mode');
@@ -1012,6 +1065,21 @@
             }
         }
 
+        function showOfflineModal(reward) {
+            const ov = document.getElementById('offline-overlay');
+            if (!ov || !reward) return;
+            const hrs = Math.floor(reward.elapsedSec / 3600);
+            const mins = Math.floor((reward.elapsedSec % 3600) / 60);
+            const timeStr = hrs > 0 ? `${hrs}시간 ${mins}분` : `${mins}분`;
+            const tEl = document.getElementById('offline-time');
+            const cEl = document.getElementById('offline-cash');
+            const gEl = document.getElementById('offline-gems');
+            if (tEl) tEl.textContent = `부재 중 ${timeStr} 동안 클린룸이 자동 가동되었습니다.`;
+            if (cEl) cEl.textContent = `+₩${formatNum(reward.cash)}`;
+            if (gEl) gEl.textContent = `+💎${reward.gems.toLocaleString()}`;
+            ov.classList.remove('hidden');
+        }
+
         function loadGame() {
             try {
                 const parsed = CookieSaveSystem.load(SAVE_KEY);
@@ -1022,14 +1090,31 @@
                 state.gacha = Object.assign({}, def.gacha, parsed.gacha || {});
                 state.quests = Object.assign({}, def.quests, parsed.quests || {});
                 state.quests.claimed = Object.assign({}, (parsed.quests && parsed.quests.claimed) || {});
+                state.exportTierCounts = Object.assign({}, def.exportTierCounts, parsed.exportTierCounts || {});
                 state.artifacts = Object.assign({}, parsed.artifacts || {});
+
+                // 오프라인 경과 수익 정산 (60초 이상 ~ 최대 8시간)
+                if (parsed.lastSavedTimestamp && typeof parsed.lastSavedTimestamp === 'number') {
+                    const rawElapsed = Math.floor((Date.now() - parsed.lastSavedTimestamp) / 1000);
+                    if (rawElapsed >= OFFLINE_MIN_SEC) {
+                        const elapsedSec = Math.min(OFFLINE_MAX_SEC, rawElapsed);
+                        const offlineCash = Math.floor(getTotalCps() * elapsedSec * 0.5);
+                        const gemCycle = getGemCycleSeconds(state.levels.gem_lab || 1);
+                        const offlineGems = Math.min(5000, Math.floor((elapsedSec / gemCycle) * 0.5));
+                        if (offlineCash > 0 || offlineGems > 0) {
+                            pendingOfflineReward = { elapsedSec, cash: offlineCash, gems: offlineGems };
+                        }
+                    }
+                }
             } catch (e) {
                 state = createDefaultState();
             }
+            state.lastSavedTimestamp = Date.now();
             updateSaveModeBadge(false);
         }
 
         function saveGame(showPulse = false) {
+            state.lastSavedTimestamp = Date.now();
             CookieSaveSystem.save(SAVE_KEY, state);
             updateSaveModeBadge(showPulse);
         }
@@ -1123,11 +1208,17 @@
             startEndingSpaceScene();
         }
 
-        function startEndingSpaceScene() {
+        function resizeEndingSpaceCanvas() {
             const c = document.getElementById('ending-space-canvas');
             if (!c) return;
             c.width = window.innerWidth;
             c.height = window.innerHeight;
+        }
+
+        function startEndingSpaceScene() {
+            const c = document.getElementById('ending-space-canvas');
+            if (!c) return;
+            resizeEndingSpaceCanvas();
             endingSpaceState = {
                 t: 0,
                 rocketY: c.height * 0.92,
@@ -1151,7 +1242,6 @@
             const W = c.width, H = c.height;
             endingSpaceState.t += dt;
 
-            // Deep Space Nebula Backdrop
             const bg = ctx.createLinearGradient(0, 0, 0, H);
             bg.addColorStop(0, '#020617');
             bg.addColorStop(0.6, '#0f172a');
@@ -1159,7 +1249,6 @@
             ctx.fillStyle = bg;
             ctx.fillRect(0, 0, W, H);
 
-            // Earth Horizon Glow at Bottom
             const earth = ctx.createRadialGradient(W * 0.5, H * 1.45, H * 0.35, W * 0.5, H * 1.45, H * 0.72);
             earth.addColorStop(0, '#0284c7');
             earth.addColorStop(0.45, '#38bdf866');
@@ -1167,7 +1256,6 @@
             ctx.fillStyle = earth;
             ctx.fillRect(0, 0, W, H);
 
-            // Warp Starfield
             endingSpaceState.stars.forEach(s => {
                 s.y += s.vy * dt;
                 if (s.y > H + 10) { s.y = -10; s.x = Math.random() * W; }
@@ -1175,13 +1263,11 @@
                 ctx.fillRect(s.x, s.y, s.r, s.r * (1 + s.vy * 0.03));
             });
 
-            // Launching Orbital Fab Rocket Silhouette on Left/Right Sides
             const targetY = H * 0.24 + Math.sin(endingSpaceState.t * 1.8) * 14;
             endingSpaceState.rocketY += (targetY - endingSpaceState.rocketY) * Math.min(1, dt * 1.1);
             const rx = W * 0.14;
             const ry = endingSpaceState.rocketY;
 
-            // Exhaust Particles
             for (let k = 0; k < 3; k++) {
                 endingSpaceState.exhaust.push({
                     x: rx + (Math.random() - 0.5) * 14,
@@ -1202,7 +1288,6 @@
                 ctx.beginPath(); ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2); ctx.fill();
             }
 
-            // Draw Rocket Body
             ctx.save();
             ctx.translate(rx, ry);
             ctx.fillStyle = '#e2e8f0';
@@ -1221,7 +1306,7 @@
         }
 
         // ============================================================
-        // 4. Economy, Enhanced Gem Supply & Diamond Lab Overdrive
+        // 4. Economy, Rebalanced Curve, Safe Early-Game & Gem Supply
         // ============================================================
         function getProcessNodeInfo(idx) {
             if (idx < PROCESS_NODES.length) return PROCESS_NODES[idx];
@@ -1238,6 +1323,14 @@
         function getFacilityMaxLevel(f) {
             if (f && f.isGemLab) return DIAMOND_LAB_MAX_LV;
             return Math.min(FACILITY_HARD_CAP, 15 + (state.processIdx || 0) * 15);
+        }
+
+        function getFacilityMilestoneMult(lv) {
+            let mult = 1;
+            for (let i = 0; i < FACILITY_MILESTONES.length; i++) {
+                if (lv >= FACILITY_MILESTONES[i].lv) mult = FACILITY_MILESTONES[i].mult;
+            }
+            return mult;
         }
 
         function getTotalFacilityLevel() {
@@ -1276,7 +1369,35 @@
             const cur = lv !== undefined ? lv : (state.levels.gem_lab || 1);
             if (cur >= DIAMOND_LAB_MAX_LV) return Infinity;
             const tier = cur < DIAMOND_LAB_STEP ? 0 : Math.floor(cur / DIAMOND_LAB_STEP);
-            return Math.floor(350000 * Math.pow(3.1, tier));
+            return Math.floor(350000 * Math.pow(2.35, tier));
+        }
+
+        function getExportContractCost(tier) {
+            const cnt = (state.exportTierCounts && state.exportTierCounts[tier.id]) || 0;
+            return Math.floor(tier.baseCost * Math.pow(tier.scale, cnt));
+        }
+
+        function executeGemExport(tierId) {
+            const tier = GEM_EXPORT_TIERS.find(t => t.id === tierId);
+            if (!tier) return;
+            const cost = getExportContractCost(tier);
+            if (state.cash < cost) {
+                SoundFX.fail();
+                showToast(`납품 자금이 부족합니다! (₩${formatNum(cost)} 필요)`, 'rose');
+                return;
+            }
+            state.cash -= cost;
+            state.gems += tier.gems;
+            if (tier.tickets) state.tickets += tier.tickets;
+            state.exportCount = (state.exportCount || 0) + 1;
+            state.exportTierCounts[tier.id] = ((state.exportTierCounts && state.exportTierCounts[tier.id]) || 0) + 1;
+            SoundFX.cash();
+            triggerHaptic([25, 20, 40]);
+            showToast(`${tier.icon} 납품 완료! 💎+${tier.gems.toLocaleString()}${tier.tickets ? ` · 🎫+${tier.tickets}` : ''}`, 'cyan');
+            refreshQuestBadgeCache();
+            updateHUD();
+            if (activeTab === 'quests') renderModalContent();
+            saveGame(false);
         }
 
         function activateGemOverdrive() {
@@ -1318,7 +1439,13 @@
 
         function getFacilityCps(f) {
             if (f.isGemLab) return 0;
-            return f.baseCps * (state.levels[f.id] || 0);
+            const lv = state.levels[f.id] || 0;
+            if (lv <= 0) return 0;
+            return f.baseCps * lv * getFacilityMilestoneMult(lv);
+        }
+
+        function isEarlySafePeriod() {
+            return (state.processIdx || 0) === 0 || (state.playSeconds || 0) < EARLY_SAFE_SEC;
         }
 
         function getMarketPhase() {
@@ -1335,7 +1462,12 @@
             const nodeMult = getProcessNodeInfo(state.processIdx).mult;
             const totalLv = getTotalFacilityLevel();
             const baseRaw = getUpkeepCps() * 14 + totalLv * 45 * Math.pow(nodeMult, 0.55);
-            return Math.max(120, Math.floor(baseRaw * (m.billMult || 1)));
+            const rawBill = Math.max(120, Math.floor(baseRaw * (m.billMult || 1)));
+            // 파산 데스 스파이럴 방지: 현재 순수익의 18초치 상한선 적용 (초반 안전 구간은 10초치)
+            const curCps = getTotalCps();
+            const capMult = isEarlySafePeriod() ? 10 : 18;
+            const softCap = Math.max(120, Math.floor(curCps * capMult));
+            return Math.min(rawBill, softCap);
         }
 
         function processUtilityBill() {
@@ -1352,36 +1484,7 @@
                 triggerHaptic([80, 40, 80]);
                 showToast(`⚠️ 전기세·원자재비(₩${formatNum(bill)}) 미납! 수율 -18% & 15초 전력제한(-30%)`, 'rose');
             }
-            updateHUD();
-        }
-
-        function getTaxRate() {
-            // 공정 단계에 따라 15% ~ 최대 28% 누진 법인세율 적용
-            return Math.min(0.28, 0.15 + (state.processIdx || 0) * 0.02);
-        }
-
-        function getTaxAmount() {
-            const rate = getTaxRate();
-            const minLevy = Math.max(150, Math.floor(getUpkeepCps() * 10 + getTotalFacilityLevel() * 35));
-            return Math.max(minLevy, Math.floor((state.cash || 0) * rate));
-        }
-
-        function processCorporateTax() {
-            const tax = getTaxAmount();
-            const ratePct = Math.round(getTaxRate() * 100);
-            if (state.cash >= tax) {
-                state.cash -= tax;
-                state.taxesPaid = (state.taxesPaid || 0) + 1;
-                state.totalTaxPaidCash = (state.totalTaxPaidCash || 0) + tax;
-                showToast(`🏛️ 법인세(${ratePct}%) ₩${formatNum(tax)} 원천 징수 완료!`, 'amber');
-            } else {
-                state.cash = 0;
-                state.yieldStability = Math.max(65, (state.yieldStability || 100) - 12);
-                state.taxPenaltyRem = 18;
-                SoundFX.fail();
-                triggerHaptic([90, 40, 90]);
-                showToast(`🚨 법인세(₩${formatNum(tax)}) 체납! 계좌 압류 및 18초간 세무조사(-25%)`, 'rose');
-            }
+            refreshQuestBadgeCache();
             updateHUD();
         }
 
@@ -1402,6 +1505,7 @@
             SoundFX.cash();
             triggerHaptic([20, 20, 35]);
             showToast(`🛰️ 궤도 보석 위성 수신 완료! 💎+${reward.toLocaleString()}`, 'cyan');
+            refreshQuestBadgeCache();
             updateHUD();
             if (activeTab === 'quests') renderModalContent();
             saveGame(false);
@@ -1413,9 +1517,8 @@
             const yieldMult = Math.max(0.65, (state.yieldStability || 100) / 100);
             const marketMult = getMarketPhase().mult || 1;
             const powerMult = (state.powerPenaltyRem || 0) > 0 ? 0.70 : 1.0;
-            const taxMult = (state.taxPenaltyRem || 0) > 0 ? 0.75 : 1.0;
             const evMult = (activeEvent && activeEvent.mult) ? activeEvent.mult : 1;
-            const gross = raw * nodeMult * yieldMult * marketMult * powerMult * taxMult * getCoreMultiplier() * getStaffMultiplier() * getCollectionMultiplier() * evMult;
+            const gross = raw * nodeMult * yieldMult * marketMult * powerMult * getCoreMultiplier() * getStaffMultiplier() * getCollectionMultiplier() * evMult;
             return Math.max(0, gross - getUpkeepCps());
         }
 
@@ -1468,12 +1571,20 @@
                 const desc = newLv >= 100 ? `초당 ${getGemGemsPerSec(newLv).toFixed(2)}보석` : `${getGemCycleSeconds(newLv).toFixed(2)}초당 1보석`;
                 showToast(`💎 보석 가공소 Lv.${newLv} 점프! (${desc})`, 'cyan');
             } else {
+                const prevM = getFacilityMilestoneMult(curLv);
                 state.levels[f.id] = curLv + 1;
-                showToast(`${f.icon} ${f.name} Lv.${state.levels[f.id]}/${maxLv} 증축 완료!`, 'emerald');
+                const newM = getFacilityMilestoneMult(state.levels[f.id]);
+                if (newM > prevM) {
+                    SoundFX.fever();
+                    showToast(`🔥 ${f.name} Lv.${state.levels[f.id]} 돌파! 시설 수익 ×${newM}배 달성!`, 'amber');
+                } else {
+                    showToast(`${f.icon} ${f.name} Lv.${state.levels[f.id]}/${maxLv} ${curLv === 0 ? '신규 건설' : '증축'} 완료!`, 'emerald');
+                }
             }
             SoundFX.upgrade();
             triggerHaptic([20]);
             syncCampusHeights();
+            refreshQuestBadgeCache();
             updateHUD();
             if (activeTab === 'facilities') renderModalContent();
             if (selectedFacilityId === facId) openInspector(facId);
@@ -1503,6 +1614,7 @@
             SoundFX.fever();
             triggerHaptic([35, 25, 60]);
             showToast(`🔬 ${next.name} 돌파! 상한 Lv.${newCap} · 보상 💎+${bonusGems} & 🎫+1!`, 'cyan');
+            refreshQuestBadgeCache();
             updateHUD();
             renderModalContent();
             if (selectedFacilityId) openInspector(selectedFacilityId);
@@ -1517,11 +1629,12 @@
             if (q.rewardTickets) state.tickets += q.rewardTickets;
             state.cash += q.rewardCash;
             state.totalEarned += q.rewardCash;
+            refreshQuestBadgeCache();
             return true;
         }
 
         function claimAllQuests() {
-            let cnt = 0, gems = 0, tickets = 0, cash = 0;
+            let cnt = 0, gems = 0, tickets = 0;
             QUEST_DEFS.forEach(q => {
                 if (!state.quests.claimed[q.id] && q.getVal(state) >= q.target) {
                     state.quests.claimed[q.id] = true;
@@ -1530,7 +1643,6 @@
                     if (q.rewardTickets) { state.tickets += q.rewardTickets; tickets += q.rewardTickets; }
                     state.cash += q.rewardCash;
                     state.totalEarned += q.rewardCash;
-                    cash += q.rewardCash;
                     cnt++;
                 }
             });
@@ -1538,10 +1650,26 @@
                 SoundFX.fever();
                 triggerHaptic([30, 20, 50]);
                 showToast(`🎁 퀘스트 ${cnt}개 일괄 수령! 💎+${gems.toLocaleString()}${tickets ? ` · 🎫+${tickets}` : ''}`, 'emerald');
+                refreshQuestBadgeCache();
                 updateHUD();
                 renderModalContent();
                 saveGame(false);
             }
+        }
+
+        function refreshQuestBadgeCache() {
+            let cnt = 0;
+            let nextTitle = '모든 퀘스트 완료!';
+            let foundNext = false;
+            for (let i = 0; i < QUEST_DEFS.length; i++) {
+                const q = QUEST_DEFS[i];
+                if (!state.quests.claimed[q.id]) {
+                    if (!foundNext) { nextTitle = q.title; foundNext = true; }
+                    if (q.getVal(state) >= q.target) cnt++;
+                }
+            }
+            cachedClaimableCount = cnt;
+            cachedNextQuestTitle = cnt > 0 ? `완료 보상 ${cnt}개 대기 중!` : nextTitle;
         }
 
         // ============================================================
@@ -1943,6 +2071,7 @@
             }
         }
 
+        // === [PART 1 끝 — 여기 바로 아래에 PART 2를 그대로 이어붙이세요] ===
         // ============================================================
         // 6. Dual-Banner Hardcore Gacha, Beginner Free 10-Pull & 3D Crystal Shatter
         // ============================================================
@@ -2032,6 +2161,7 @@
             }
             triggerHaptic([30, 20, 40]);
             showToast('🎁 초보자 한정 무료 10연차 발동! (SR 이상 1명 확정)', 'amber');
+            refreshQuestBadgeCache();
             updateHUD();
             if (activeTab === 'gacha') renderModalContent();
             saveGame(false);
@@ -2055,6 +2185,7 @@
             const results = [];
             for (let i = 0; i < count; i++) results.push(rollSingleGacha());
             triggerHaptic([25]);
+            refreshQuestBadgeCache();
             updateHUD();
             if (activeTab === 'gacha') renderModalContent();
             saveGame(false);
@@ -2100,6 +2231,7 @@
                     setTimeout(stepChunk, 12);
                 } else {
                     lastWhaleURResults = urList;
+                    refreshQuestBadgeCache();
                     updateHUD();
                     if (activeTab === 'gacha') renderModalContent();
                     saveGame(false);
@@ -2209,11 +2341,19 @@
             if (lut) lut.style.background = `radial-gradient(circle, #${hex.toString(16).padStart(6, '0')}55, transparent 70%)`;
         }
 
+        function clearShatterTimer() {
+            if (shatterTimeoutId !== null) {
+                clearTimeout(shatterTimeoutId);
+                shatterTimeoutId = null;
+            }
+        }
+
         function startGachaCinematic(results) {
             if (!results || results.length === 0) return;
+            clearShatterTimer();
             initCrystalStage();
             const best = results.reduce((a, b) => GRADE_RANK[b.artifact.grade] > GRADE_RANK[a.artifact.grade] ? b : a, results[0]);
-            gachaSession = { results, idx: 0, revealed: false, bestGrade: best.artifact.grade };
+            gachaSession = { results, idx: 0, revealed: false, bestGrade: best.artifact.grade, skipped: false };
 
             const ov = document.getElementById('shared-3d-overlay');
             if (ov) ov.classList.remove('hidden');
@@ -2274,8 +2414,11 @@
                 });
             }
 
-            setTimeout(() => {
-                if (!gachaSession) return;
+            // 스킵 시 타이머 취소 가능하도록 핸들 저장 (Race Condition 해결)
+            clearShatterTimer();
+            shatterTimeoutId = setTimeout(() => {
+                shatterTimeoutId = null;
+                if (!gachaSession || gachaSession.skipped) return;
                 stage3D.phase = 'reveal';
                 showRevealStep(false);
             }, 520);
@@ -2327,7 +2470,7 @@
         }
 
         function showRevealStep(autoSkipCommon) {
-            if (!gachaSession) return;
+            if (!gachaSession || gachaSession.skipped) return;
             if (gachaSession.idx >= gachaSession.results.length) { showGachaSummary(); return; }
             const cur = gachaSession.results[gachaSession.idx];
             if (autoSkipCommon && cur.artifact.grade === 'N' && gachaSession.results.length > 1) {
@@ -2365,7 +2508,10 @@
 
         function showGachaSummary() {
             if (!gachaSession) return;
+            clearShatterTimer();
+            gachaSession.skipped = true;
             stage3D.visible = false;
+            stage3D.phase = 'idle';
             ['gacha-phase-gate', 'gacha-phase-reveal', 'btn-gacha-skip', 'gacha-surge-badge'].forEach(id => {
                 const el = document.getElementById(id); if (el) el.classList.add('hidden');
             });
@@ -2386,7 +2532,9 @@
         }
 
         function hideShared3DOverlay() {
+            clearShatterTimer();
             stage3D.visible = false;
+            stage3D.phase = 'idle';
             gachaSession = null;
             currentDetailItem = null;
             const ov = document.getElementById('shared-3d-overlay');
@@ -2396,6 +2544,7 @@
         function openArtifactDetail(id) {
             const item = STAFF_POOL.find(a => a.id === id);
             if (!item) return;
+            clearShatterTimer();
             currentDetailItem = item;
             detailShowSilhouette = false;
             stage3D.visible = false;
@@ -2416,7 +2565,7 @@
         }
 
         // ============================================================
-        // 7. FIFA-Style Core Enhancement & Modal Navigation
+        // 7. FIFA-Style Core Enhancement, Modal Navigation & Realtime Sync
         // ============================================================
         function craftProtectionScroll() {
             if (state.gems < SCROLL_CRAFT_GEM_COST) {
@@ -2479,6 +2628,7 @@
                 }
             }
             if (state.recoveryScrolls <= 0) useEnhanceProtect = false;
+            refreshQuestBadgeCache();
             updateHUD();
             renderModalContent();
             saveGame(false);
@@ -2497,7 +2647,7 @@
                 gacha: '💠 캐릭터 채용 센터',
                 roster: '📖 캐릭터 도감 & 로스터',
                 enhance: '⚡ EUV 코어 강화 연구실',
-                quests: '📋 퀘스트 · 세금/경제 · 엔딩'
+                quests: '📋 퀘스트 · 보석 납품 계약 · 엔딩'
             };
             const mt = document.getElementById('modal-title');
             if (mt) mt.textContent = titles[tab] || '메뉴';
@@ -2526,6 +2676,15 @@
             `;
         }
 
+        function getNextMilestoneText(lv) {
+            for (let i = 0; i < FACILITY_MILESTONES.length; i++) {
+                if (lv < FACILITY_MILESTONES[i].lv) {
+                    return `Lv.${FACILITY_MILESTONES[i].lv} 시 ×${FACILITY_MILESTONES[i].mult}`;
+                }
+            }
+            return '최종 배율 ×25 적용 중';
+        }
+
         function renderModalContent() {
             const body = document.getElementById('modal-body');
             if (!body) return;
@@ -2537,6 +2696,7 @@
                 const facCap = getFacilityMaxLevel({ isGemLab: false });
                 const nextCap = Math.min(FACILITY_HARD_CAP, 15 + (state.processIdx + 1) * 15);
                 const nextNodeBonusGems = 350 + (state.processIdx + 1) * 250;
+                const canNodeUp = totalLv >= nextNode.minTotalLv && state.cash >= nextNode.cost;
                 body.innerHTML = `
                     <div class="rounded-2xl p-4 bg-gradient-to-r from-slate-900 via-indigo-950 to-sky-900 text-white border border-sky-400/30 shadow-lg flex flex-wrap items-center justify-between gap-3">
                         <div>
@@ -2548,7 +2708,7 @@
                             <div class="text-2xl font-black mt-1">${curNode.name} <span class="text-sm text-amber-300">(수익 ×${formatNum(curNode.mult)})</span></div>
                             <div class="text-[11px] font-bold text-cyan-200 mt-1">다음 돌파: 총 시설 Lv.${nextNode.minTotalLv} & 자금 ${formatNum(nextNode.cost)} → 상한 Lv.${nextCap} + 💎+${nextNodeBonusGems} & 🎫+1</div>
                         </div>
-                        <button data-action="upgrade-node" class="ui-btn bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-4 py-2.5 rounded-xl text-xs shadow-lg">
+                        <button data-action="upgrade-node" data-live-node="1" class="ui-btn ${canNodeUp ? 'bg-amber-400 hover:bg-amber-300 text-slate-950' : 'bg-slate-700 text-slate-300'} font-black px-4 py-2.5 rounded-xl text-xs shadow-lg">
                             🔬 ${nextNode.name} 돌파 (${formatNum(nextNode.cost)})
                         </button>
                     </div>
@@ -2559,6 +2719,8 @@
                             const isCapped = lv >= maxLv;
                             const nextGemLv = f.isGemLab ? getNextDiamondLabLevel(lv) : lv + 1;
                             const cost = getFacilityCost(f);
+                            const canAfford = !isCapped && state.cash >= cost;
+                            const msMult = f.isGemLab ? 1 : getFacilityMilestoneMult(lv);
                             const curGemDesc = lv >= 100 ? `초당 ${getGemGemsPerSec(lv).toFixed(2)}보석` : `${getGemCycleSeconds(lv).toFixed(2)}초당 1보석`;
                             const nextGemDesc = nextGemLv >= 100 ? `초당 ${getGemGemsPerSec(nextGemLv).toFixed(2)}보석` : `${getGemCycleSeconds(nextGemLv).toFixed(2)}초당 1보석`;
                             const subInfo = f.isGemLab
@@ -2566,16 +2728,25 @@
                                 : `기본 +${formatNum(getFacilityCps(f))}/s · 유지비 -${formatNum((f.upkeep || 0) * Math.max(1, lv))}/s`;
                             const btnLabel = f.isGemLab
                                 ? (isCapped ? 'MAX (1초당 5보석)' : `Lv.${lv} → Lv.${nextGemLv} 점프 (${nextGemDesc}) · ${formatNum(cost)}`)
-                                : (isCapped ? (maxLv >= FACILITY_HARD_CAP ? 'MAX (최종 상한)' : `🔒 상한 Lv.${maxLv} (공정 돌파 필요)`) : `${lv === 0 ? '건설' : '증축'} ${formatNum(cost)}`);
+                                : (isCapped ? (maxLv >= FACILITY_HARD_CAP ? 'MAX (최종 상한)' : `🔒 상한 Lv.${maxLv} (공정 돌파 필요)`) : `${lv === 0 ? '신규 건설' : '증축'} ₩${formatNum(cost)}`);
                             const pct = Math.min(100, (lv / maxLv) * 100);
+                            const btnCls = isCapped
+                                ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
+                                : (canAfford
+                                    ? (f.isGemLab ? 'bg-cyan-600 hover:bg-cyan-700 text-white' : 'bg-slate-900 hover:bg-sky-600 text-white')
+                                    : 'bg-slate-300 text-slate-600');
                             return `
                                 <div class="bg-white rounded-2xl p-3.5 border ${f.isGemLab ? 'border-cyan-400 bg-cyan-50/50 sm:col-span-2' : (isCapped ? 'border-amber-300 bg-amber-50/30' : 'border-slate-200')} shadow-sm flex flex-col gap-2.5">
                                     <div class="flex items-center justify-between gap-2">
                                         <div class="flex items-center gap-2.5 min-w-0">
                                             <span class="w-10 h-10 rounded-xl ${f.isGemLab ? 'bg-cyan-100' : 'bg-slate-100'} flex items-center justify-center text-xl">${f.icon}</span>
                                             <div class="min-w-0">
-                                                <div class="font-black text-sm text-slate-900 truncate">${f.name}</div>
+                                                <div class="flex items-center gap-1.5">
+                                                    <span class="font-black text-sm text-slate-900 truncate">${f.name}</span>
+                                                    ${!f.isGemLab && msMult > 1 ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-amber-100 text-amber-700">×${msMult}</span>` : ''}
+                                                </div>
                                                 <div class="text-[11px] font-bold ${f.isGemLab ? 'text-cyan-700' : 'text-emerald-600'}">${subInfo}</div>
+                                                ${!f.isGemLab ? `<div class="text-[10px] font-bold text-slate-400">${getNextMilestoneText(lv)}</div>` : ''}
                                             </div>
                                         </div>
                                         <span class="text-xs font-black px-2 py-0.5 rounded-lg ${isCapped ? 'bg-amber-100 text-amber-700' : 'bg-sky-100 text-sky-700'} whitespace-nowrap">Lv.${lv} / ${maxLv}</span>
@@ -2583,7 +2754,7 @@
                                     <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
                                         <div class="h-full ${f.isGemLab ? 'bg-cyan-500' : (isCapped ? 'bg-amber-500' : 'bg-sky-500')}" style="width:${pct}%"></div>
                                     </div>
-                                    <button data-action="upgrade-fac" data-id="${f.id}" ${isCapped ? 'disabled' : ''} class="w-full ui-btn ${isCapped ? 'bg-slate-200 text-slate-500 cursor-not-allowed' : (f.isGemLab ? 'bg-cyan-600 hover:bg-cyan-700 text-white' : 'bg-slate-900 hover:bg-sky-600 text-white')} font-black text-xs px-3 py-2 rounded-xl">
+                                    <button data-action="upgrade-fac" data-id="${f.id}" data-live-fac="${f.id}" ${isCapped ? 'disabled' : ''} class="w-full ui-btn ${btnCls} font-black text-xs px-3 py-2 rounded-xl">
                                         ${btnLabel}
                                     </button>
                                 </div>
@@ -2705,7 +2876,7 @@
                                 </div>
                             ` : ''}
                             <div class="flex flex-wrap justify-center gap-2 pt-1">
-                                <button data-action="do-enhance" class="ui-btn bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black px-6 py-2.5 rounded-2xl text-sm shadow-lg">
+                                <button data-action="do-enhance" data-live-enhance="1" class="ui-btn ${state.cash >= cfg.cost ? 'bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950' : 'bg-slate-700 text-slate-300'} font-black px-6 py-2.5 rounded-2xl text-sm shadow-lg">
                                     ⚡ 강화 시도 (₩${formatNum(cfg.cost)})
                                 </button>
                                 <button data-action="craft-scroll" class="ui-btn bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black px-4 py-2.5 rounded-2xl text-xs shadow">
@@ -2738,25 +2909,53 @@
                 const satReward = getOrbitalSatReward();
 
                 body.innerHTML = `
-                    <!-- Economy, Tax & Orbital Satellite Banner -->
+                    <!-- Economy & Orbital Satellite Banner -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <div class="rounded-2xl p-3.5 bg-slate-900 text-white border ${mPhase.border} flex flex-col justify-between gap-2">
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-black ${mPhase.color}">${mPhase.icon} 현재 경기: ${mPhase.name}</span>
-                                <span class="text-[11px] font-bold text-slate-400">${Math.ceil(state.marketTimer || 0)}s 남음</span>
+                                <span data-live-mphase="1" class="text-xs font-black ${mPhase.color}">${mPhase.icon} 현재 경기: ${mPhase.name}</span>
+                                <span data-live-mtimer="1" class="text-[11px] font-bold text-slate-400">${Math.ceil(state.marketTimer || 0)}s 남음</span>
                             </div>
-                            <div class="text-[11px] font-bold text-slate-300">${mPhase.desc}</div>
-                            <div class="text-xs font-black text-amber-300">⚡ 다음 전기세·원자재비: ₩${formatNum(getBillAmount())} (${Math.ceil(state.billTimer || 0)}s)</div>
-                            <div class="text-xs font-black text-rose-300">🏛️ 다음 법인세 (${Math.round(getTaxRate() * 100)}%): ₩${formatNum(getTaxAmount())} (${Math.ceil(state.taxTimer || 0)}s) · 누적 ₩${formatNum(state.totalTaxPaidCash || 0)}</div>
+                            <div data-live-mdesc="1" class="text-[11px] font-bold text-slate-300">${mPhase.desc}${isEarlySafePeriod() ? ' (🛡️ 초반 불황 보호 중)' : ''}</div>
+                            <div data-live-mbill="1" class="text-xs font-black text-amber-300">⚡ 다음 전기세·원자재비: ₩${formatNum(getBillAmount())} (${Math.ceil(state.billTimer || 0)}s)</div>
                         </div>
                         <div class="rounded-2xl p-3.5 bg-gradient-to-r from-fuchsia-950 via-indigo-950 to-slate-900 text-white border border-fuchsia-400/50 flex flex-col justify-between gap-2">
                             <div>
                                 <div class="text-xs font-black text-fuchsia-300">🛰️ 궤도 보석 위성 무료 수신 (45초마다)</div>
                                 <div class="text-[11px] font-bold text-slate-300 mt-0.5">공정 및 시설 성장에 비례해 보석 지급 (현재 💎+${satReward.toLocaleString()})</div>
                             </div>
-                            <button data-action="claim-sat" ${satReady ? '' : 'disabled'} class="w-full ui-btn py-2 rounded-xl text-xs font-black ${satReady ? 'bg-fuchsia-400 hover:bg-fuchsia-300 text-slate-950' : 'bg-slate-700 text-slate-400 cursor-not-allowed'}">
+                            <button data-action="claim-sat" data-live-sat="1" ${satReady ? '' : 'disabled'} class="w-full ui-btn py-2 rounded-xl text-xs font-black ${satReady ? 'bg-fuchsia-400 hover:bg-fuchsia-300 text-slate-950' : 'bg-slate-700 text-slate-400 cursor-not-allowed'}">
                                 ${satReady ? `🛰️ 지금 💎+${satReward.toLocaleString()} 수신하기` : `⏳ 위성 충전 중 (${Math.ceil(state.satTimer)}s)`}
                             </button>
+                        </div>
+                    </div>
+
+                    <!-- Repeatable Wafer-to-Gem Export Contracts -->
+                    <div class="rounded-2xl p-4 bg-gradient-to-r from-cyan-950 via-slate-900 to-indigo-950 text-white border border-cyan-400/50 space-y-3 shadow-lg">
+                        <div class="flex items-center justify-between flex-wrap gap-2">
+                            <div>
+                                <div class="font-black text-sm text-cyan-300">💎 글로벌 웨이퍼 다이아 납품 계약 (4단계 반복 수급)</div>
+                                <div class="text-[11px] font-bold text-slate-300">생산한 자금(₩)으로 다이아(💎)와 채용 티켓(🎫)을 무제한 수급하세요!</div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-200 text-[11px] font-black">누적 납품 ${state.exportCount || 0}회</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                            ${GEM_EXPORT_TIERS.map(t => {
+                                const cost = getExportContractCost(t);
+                                const canAfford = state.cash >= cost;
+                                return `
+                                    <div class="rounded-2xl p-3 bg-white/10 border border-white/15 flex flex-col justify-between gap-2">
+                                        <div>
+                                            <div class="flex items-center gap-1.5 font-black text-xs text-white"><span>${t.icon}</span><span>${t.name}</span></div>
+                                            <div class="text-[10px] font-bold text-slate-300 mt-0.5">${t.desc}</div>
+                                            <div class="text-sm font-black text-cyan-300 mt-1.5">💎 +${t.gems.toLocaleString()}${t.tickets ? ` · 🎫 +${t.tickets}` : ''}</div>
+                                        </div>
+                                        <button data-action="gem-export" data-id="${t.id}" data-live-export="${t.id}" class="w-full ui-btn py-2 rounded-xl text-xs font-black ${canAfford ? 'bg-cyan-400 hover:bg-cyan-300 text-slate-950' : 'bg-slate-700 text-slate-400'}">
+                                            ₩${formatNum(cost)} 납품
+                                        </button>
+                                    </div>
+                                `;
+                            }).join('')}
                         </div>
                     </div>
 
@@ -2782,7 +2981,7 @@
                         </div>
                     </div>
 
-                    <!-- Expanded 20 Milestone Quests -->
+                    <!-- Expanded 28 Milestone Quests -->
                     <div class="space-y-2">
                         <div class="flex items-center justify-between gap-2">
                             <h4 class="font-black text-sm text-slate-900">📋 마일스톤 퀘스트 (${doneCnt} / ${QUEST_DEFS.length} 완료)</h4>
@@ -2833,6 +3032,63 @@
             }
         }
 
+        // 모달을 닫았다 열지 않아도 버튼 활성화·타이머가 실시간 갱신되도록 경량 패치
+        function updateModalRealtime() {
+            if (selectedFacilityId) openInspector(selectedFacilityId);
+            const ov = document.getElementById('modal-overlay');
+            if (!ov || ov.classList.contains('hidden')) return;
+
+            if (activeTab === 'facilities') {
+                const nextNode = getProcessNodeInfo(state.processIdx + 1);
+                const nodeBtn = ov.querySelector('[data-live-node]');
+                if (nodeBtn) {
+                    const ok = getTotalFacilityLevel() >= nextNode.minTotalLv && state.cash >= nextNode.cost;
+                    nodeBtn.className = `ui-btn ${ok ? 'bg-amber-400 hover:bg-amber-300 text-slate-950' : 'bg-slate-700 text-slate-300'} font-black px-4 py-2.5 rounded-xl text-xs shadow-lg`;
+                }
+                FACILITIES.forEach(f => {
+                    const btn = ov.querySelector(`[data-live-fac="${f.id}"]`);
+                    if (!btn || btn.disabled) return;
+                    const ok = state.cash >= getFacilityCost(f);
+                    const cls = ok
+                        ? (f.isGemLab ? 'bg-cyan-600 hover:bg-cyan-700 text-white' : 'bg-slate-900 hover:bg-sky-600 text-white')
+                        : 'bg-slate-300 text-slate-600';
+                    btn.className = `w-full ui-btn ${cls} font-black text-xs px-3 py-2 rounded-xl`;
+                });
+            } else if (activeTab === 'enhance') {
+                const cfg = state.coreLevel < 15 ? ENHANCE_TABLE[state.coreLevel] : null;
+                const btn = ov.querySelector('[data-live-enhance]');
+                if (btn && cfg) {
+                    const ok = state.cash >= cfg.cost;
+                    btn.className = `ui-btn ${ok ? 'bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950' : 'bg-slate-700 text-slate-300'} font-black px-6 py-2.5 rounded-2xl text-sm shadow-lg`;
+                }
+            } else if (activeTab === 'quests') {
+                const mp = getMarketPhase();
+                const mPhaseEl = ov.querySelector('[data-live-mphase]');
+                const mTimerEl = ov.querySelector('[data-live-mtimer]');
+                const mDescEl = ov.querySelector('[data-live-mdesc]');
+                const mBillEl = ov.querySelector('[data-live-mbill]');
+                if (mPhaseEl) { mPhaseEl.textContent = `${mp.icon} 현재 경기: ${mp.name}`; mPhaseEl.className = `text-xs font-black ${mp.color}`; }
+                if (mTimerEl) mTimerEl.textContent = `${Math.ceil(state.marketTimer || 0)}s 남음`;
+                if (mDescEl) mDescEl.textContent = `${mp.desc}${isEarlySafePeriod() ? ' (🛡️ 초반 불황 보호 중)' : ''}`;
+                if (mBillEl) mBillEl.textContent = `⚡ 다음 전기세·원자재비: ₩${formatNum(getBillAmount())} (${Math.ceil(state.billTimer || 0)}s)`;
+
+                const satBtn = ov.querySelector('[data-live-sat]');
+                if (satBtn) {
+                    const satReady = (state.satTimer || 0) <= 0;
+                    const satReward = getOrbitalSatReward();
+                    satBtn.disabled = !satReady;
+                    satBtn.className = `w-full ui-btn py-2 rounded-xl text-xs font-black ${satReady ? 'bg-fuchsia-400 hover:bg-fuchsia-300 text-slate-950' : 'bg-slate-700 text-slate-400 cursor-not-allowed'}`;
+                    satBtn.textContent = satReady ? `🛰️ 지금 💎+${satReward.toLocaleString()} 수신하기` : `⏳ 위성 충전 중 (${Math.ceil(state.satTimer)}s)`;
+                }
+                GEM_EXPORT_TIERS.forEach(t => {
+                    const btn = ov.querySelector(`[data-live-export="${t.id}"]`);
+                    if (!btn) return;
+                    const ok = state.cash >= getExportContractCost(t);
+                    btn.className = `w-full ui-btn py-2 rounded-xl text-xs font-black ${ok ? 'bg-cyan-400 hover:bg-cyan-300 text-slate-950' : 'bg-slate-700 text-slate-400'}`;
+                });
+            }
+        }
+
         function openInspector(facId) {
             const f = FACILITIES.find(x => x.id === facId);
             if (!f) return;
@@ -2867,10 +3123,15 @@
                         : `Lv.${curLv}→${nextLv} (${nextDesc}) · ${formatNum(getDiamondLabUpgradeCost(curLv))}`;
                 }
             } else {
-                if (cps) cps.textContent = `기본 +${formatNum(getFacilityCps(f))}/s · 증축 ${formatNum(getFacilityCost(f))}`;
+                const msMult = getFacilityMilestoneMult(curLv);
+                if (cps) cps.textContent = curLv === 0
+                    ? `미건설 부지 · 건설 비용 ₩${formatNum(getFacilityCost(f))}`
+                    : `기본 +${formatNum(getFacilityCps(f))}/s${msMult > 1 ? ` (×${msMult})` : ''} · 증축 ₩${formatNum(getFacilityCost(f))}`;
                 if (upgBtn) {
                     upgBtn.disabled = isCapped;
-                    upgBtn.textContent = isCapped ? `🔒 상한 Lv.${maxLv}` : `⬆️ 증축 (${formatNum(getFacilityCost(f))})`;
+                    upgBtn.textContent = isCapped
+                        ? `🔒 상한 Lv.${maxLv}`
+                        : `${curLv === 0 ? '🏗️ 건설' : '⬆️ 증축'} (${formatNum(getFacilityCost(f))})`;
                 }
             }
             if (bar) bar.classList.remove('hidden');
@@ -2902,12 +3163,10 @@
             if (mbEl) { mbEl.textContent = `${mp.icon} ${mp.name}`; mbEl.className = mp.color; }
             set('mini-market-timer', `${Math.ceil(state.marketTimer || 0)}s`);
             set('mini-bill-info', `₩${formatNum(getBillAmount())} (${Math.ceil(state.billTimer || 0)}s)`);
-            set('mini-tax-label', `🏛️ 법인세 (${Math.round(getTaxRate() * 100)}%)`);
-            set('mini-tax-info', `₩${formatNum(getTaxAmount())} (${Math.ceil(state.taxTimer || 0)}s)`);
+            const safeBadge = document.getElementById('mini-safe-badge');
+            if (safeBadge) safeBadge.classList.toggle('hidden', !isEarlySafePeriod());
             const pWarn = document.getElementById('mini-penalty-warn');
             if (pWarn) pWarn.classList.toggle('hidden', (state.powerPenaltyRem || 0) <= 0);
-            const tWarn = document.getElementById('mini-tax-penalty-warn');
-            if (tWarn) tWarn.classList.toggle('hidden', (state.taxPenaltyRem || 0) <= 0);
 
             // Orbital Satellite Rail
             const satRem = Math.ceil(state.satTimer || 0);
@@ -2954,21 +3213,27 @@
                 }
             }
 
+            const needsMaint = state.yieldStability < 85;
             const maintBtn = document.getElementById('mini-maint-btn');
-            if (maintBtn) maintBtn.classList.toggle('hidden', state.yieldStability >= 85);
+            if (maintBtn) maintBtn.classList.toggle('hidden', !needsMaint);
 
-            const claimableCnt = QUEST_DEFS.filter(q => !state.quests.claimed[q.id] && q.getVal(state) >= q.target).length;
-            const nextQ = QUEST_DEFS.find(q => !state.quests.claimed[q.id]);
-            set('mini-quest-text', claimableCnt > 0 ? `완료 보상 ${claimableCnt}개 대기 중!` : (nextQ ? nextQ.title : '모든 퀘스트 완료!'));
+            // Cached Quest Badges
+            set('mini-quest-text', cachedNextQuestTitle);
             const qb = document.getElementById('mini-quest-badge');
             if (qb) {
-                qb.classList.toggle('hidden', claimableCnt <= 0);
-                qb.textContent = String(claimableCnt);
+                qb.classList.toggle('hidden', cachedClaimableCount <= 0);
+                qb.textContent = String(cachedClaimableCount);
             }
             const dqb = document.getElementById('dock-quest-badge');
             if (dqb) {
-                dqb.classList.toggle('hidden', claimableCnt <= 0);
-                dqb.textContent = String(claimableCnt);
+                dqb.classList.toggle('hidden', cachedClaimableCount <= 0);
+                dqb.textContent = String(cachedClaimableCount);
+            }
+            // Mobile Rail Alert Dot
+            const railDot = document.getElementById('rail-toggle-alert');
+            if (railDot) {
+                const hasAlert = needsMaint || cachedClaimableCount > 0 || satRem <= 0 || freeAvail;
+                railDot.classList.toggle('hidden', !hasAlert);
             }
         }
 
@@ -2978,6 +3243,36 @@
         function bindEvents() {
             document.querySelectorAll('.dock-btn').forEach(btn => {
                 btn.addEventListener('click', () => { SoundFX.click(); openTab(btn.dataset.tab); });
+            });
+
+            // Mobile Left Status Rail Collapse / Expand
+            bindClick('btn-rail-toggle', () => {
+                const rail = document.getElementById('left-status-rail');
+                const arrow = document.getElementById('rail-toggle-arrow');
+                if (!rail) return;
+                const isHidden = rail.classList.contains('hidden');
+                rail.classList.toggle('hidden', !isHidden);
+                rail.classList.toggle('flex', isHidden);
+                if (arrow) arrow.textContent = isHidden ? '▴' : '▾';
+                SoundFX.click();
+            });
+
+            // Offline Earnings Claim
+            bindClick('btn-offline-claim', () => {
+                if (pendingOfflineReward) {
+                    state.cash += pendingOfflineReward.cash;
+                    state.totalEarned += pendingOfflineReward.cash;
+                    state.gems += pendingOfflineReward.gems;
+                    SoundFX.fever();
+                    triggerHaptic([30, 20, 50]);
+                    showToast(`🌙 오프라인 수익 수령 완료! +₩${formatNum(pendingOfflineReward.cash)} · 💎+${pendingOfflineReward.gems.toLocaleString()}`, 'emerald');
+                    pendingOfflineReward = null;
+                    refreshQuestBadgeCache();
+                    updateHUD();
+                    saveGame(true);
+                }
+                const ov = document.getElementById('offline-overlay');
+                if (ov) ov.classList.add('hidden');
             });
 
             bindClick('btn-modal-close', closeModal);
@@ -3003,6 +3298,7 @@
                 SoundFX.upgrade();
                 triggerHaptic([25]);
                 showToast('🛠️ 긴급 수율 점검 완료! (안정도 100% · 보너스 💎+50)', 'emerald');
+                refreshQuestBadgeCache();
                 updateHUD();
                 saveGame(false);
             });
@@ -3050,6 +3346,7 @@
                 CookieSaveSystem.clear(SAVE_KEY);
                 state = createDefaultState();
                 syncCampusHeights();
+                refreshQuestBadgeCache();
                 updateHUD();
                 updateSaveModeBadge(false);
                 const ov = document.getElementById('reset-overlay');
@@ -3117,6 +3414,7 @@
                 else if (action === 'upgrade-node') upgradeNode();
                 else if (action === 'beginner-free-10') claimBeginnerFree10Pull();
                 else if (action === 'replay-ending') openEndingOverlay();
+                else if (action === 'gem-export') executeGemExport(id);
                 else if (action === 'claim-sat') claimOrbitalSatellite();
                 else if (action === 'claim-all-quests') claimAllQuests();
                 else if (action === 'switch-banner') {
@@ -3172,7 +3470,7 @@
         }
 
         // ============================================================
-        // 9. Three.js 3D Cleanroom Campus (Procedural Architecture & Materials)
+        // 9. Three.js 3D Cleanroom Campus (Procedural Architecture & Blueprints)
         // ============================================================
         let scene, camera, renderer, controls;
         const facilityMeshes = {};
@@ -3200,7 +3498,6 @@
                 return t;
             }
 
-            // 1. Cleanroom Anti-Static Floor Tiles + Bump
             const floorMap = makeCanvasTex(256, 256, (ctx, w, h) => {
                 ctx.fillStyle = '#f1f5f9';
                 ctx.fillRect(0, 0, w, h);
@@ -3234,7 +3531,6 @@
                 ctx.stroke();
             }, 14, 10);
 
-            // 2. Brushed Titanium Wall Panel + Bump
             const metalMap = makeCanvasTex(256, 256, (ctx, w, h) => {
                 const g = ctx.createLinearGradient(0, 0, w, h);
                 g.addColorStop(0, '#f8fafc');
@@ -3268,7 +3564,6 @@
                 ctx.strokeRect(6, 6, w - 12, h - 12);
             }, 2, 2);
 
-            // 3. Carbon Hexagonal Tech Armor
             const carbonMap = makeCanvasTex(128, 128, (ctx, w, h) => {
                 ctx.fillStyle = '#1e293b';
                 ctx.fillRect(0, 0, w, h);
@@ -3291,7 +3586,6 @@
                 }
             }, 3, 3);
 
-            // 4. Cleanroom Glass with PCB Circuit Glow
             const glassMap = makeCanvasTex(256, 128, (ctx, w, h) => {
                 const g = ctx.createLinearGradient(0, 0, 0, h);
                 g.addColorStop(0, '#0c4a6e');
@@ -3311,7 +3605,6 @@
                 ctx.stroke();
             }, 2, 1);
 
-            // 5. Crystalline Facet Map for CVD Diamond Lab
             const crystalBump = makeCanvasTex(128, 128, (ctx, w, h) => {
                 ctx.fillStyle = '#808080';
                 ctx.fillRect(0, 0, w, h);
@@ -3335,7 +3628,8 @@
 
             const bodyGroup = new THREE.Group();
             const roofGroup = new THREE.Group();
-            group.add(bodyGroup, roofGroup);
+            const blueprintGroup = new THREE.Group();
+            group.add(bodyGroup, roofGroup, blueprintGroup);
 
             const metalMat = new THREE.MeshStandardMaterial({
                 color: '#f1f5f9',
@@ -3370,6 +3664,21 @@
             plinth.position.y = 0.11;
             plinth.receiveShadow = true;
             group.add(plinth);
+
+            // 미건설(Lv.0) 시설용 반투명 3D 청사진 홀로그램
+            if (!f.isGemLab) {
+                const bpFill = new THREE.Mesh(
+                    new THREE.BoxGeometry(4.1, 1.3, 3.5),
+                    new THREE.MeshBasicMaterial({ color: f.color, transparent: true, opacity: 0.16, depthWrite: false })
+                );
+                bpFill.position.y = 0.87;
+                const bpWire = new THREE.Mesh(
+                    new THREE.BoxGeometry(4.12, 1.32, 3.52),
+                    new THREE.MeshBasicMaterial({ color: '#38bdf8', wireframe: true, transparent: true, opacity: 0.55 })
+                );
+                bpWire.position.y = 0.87;
+                blueprintGroup.add(bpFill, bpWire);
+            }
 
             if (f.isGemLab) {
                 const base = new THREE.Mesh(
@@ -3426,7 +3735,7 @@
                 animParts.push({ type: 'spinXY', mesh: crystal, speed: 1.3 });
 
                 group.traverse(ch => { if (ch.isMesh) ch.userData.facId = f.id; });
-                return { group, bodyGroup, roofGroup, f, baseH: 1.2 };
+                return { group, bodyGroup, roofGroup, blueprintGroup, f, baseH: 1.2 };
             }
 
             const core = new THREE.Mesh(new THREE.BoxGeometry(4.1, 1.4, 3.5), metalMat);
@@ -3503,7 +3812,7 @@
             }
 
             group.traverse(ch => { if (ch.isMesh) ch.userData.facId = f.id; });
-            return { group, bodyGroup, roofGroup, f, baseH: 1.4 };
+            return { group, bodyGroup, roofGroup, blueprintGroup, f, baseH: 1.4 };
         }
 
         function init3D() {
@@ -3633,10 +3942,12 @@
                 });
 
                 window.addEventListener('resize', () => {
-                    if (!camera || !renderer) return;
-                    camera.aspect = window.innerWidth / window.innerHeight;
-                    camera.updateProjectionMatrix();
-                    renderer.setSize(window.innerWidth, window.innerHeight);
+                    if (camera && renderer) {
+                        camera.aspect = window.innerWidth / window.innerHeight;
+                        camera.updateProjectionMatrix();
+                        renderer.setSize(window.innerWidth, window.innerHeight);
+                    }
+                    if (endingSpaceActive) resizeEndingSpaceCanvas();
                 });
             } catch (e) {}
         }
@@ -3650,17 +3961,25 @@
                     item.roofGroup.position.y = item.baseH * s;
                     return;
                 }
-                const h = Math.max(0.75, 1.0 + Math.min(lv, 40) * 0.22);
-                item.bodyGroup.scale.set(1, h, 1);
-                item.roofGroup.position.y = item.baseH * h;
+                const built = lv > 0;
+                item.bodyGroup.visible = built;
+                item.roofGroup.visible = built;
+                if (item.blueprintGroup) item.blueprintGroup.visible = !built;
+                if (built) {
+                    const h = Math.max(0.85, 0.85 + Math.min(lv, 60) * 0.16);
+                    item.bodyGroup.scale.set(1, h, 1);
+                    item.roofGroup.position.y = item.baseH * h;
+                }
             });
         }
 
         // ============================================================
-        // 10. Main Animation Loop & Boot (10s Auto-Save)
+        // 10. Main Animation Loop (Throttled HUD/Modal) & Boot
         // ============================================================
         let lastTime = performance.now();
         let saveTimer = 0;
+        let hudTimer = 0;
+        let modalSyncTimer = 0;
 
         function animate(now) {
             requestAnimationFrame(animate);
@@ -3680,26 +3999,29 @@
                 state.yieldStability = Math.max(65, state.yieldStability - drainRate * dt);
             }
 
-            // Diamond Overdrive Timers
             if ((state.gemOverdriveRem || 0) > 0) state.gemOverdriveRem = Math.max(0, state.gemOverdriveRem - dt);
             if ((state.gemOverdriveCd || 0) > 0) state.gemOverdriveCd = Math.max(0, state.gemOverdriveCd - dt);
             if ((state.satTimer || 0) > 0) state.satTimer = Math.max(0, state.satTimer - dt);
             if ((state.powerPenaltyRem || 0) > 0) state.powerPenaltyRem = Math.max(0, state.powerPenaltyRem - dt);
-            if ((state.taxPenaltyRem || 0) > 0) state.taxPenaltyRem = Math.max(0, state.taxPenaltyRem - dt);
 
-            // Market Economy Cycle (Boom / Normal / Recession / Slump)
+            // Market Economy Cycle (초반 3분 / 180nm 구간은 불황·침체 보호)
             state.marketTimer = (state.marketTimer !== undefined ? state.marketTimer : MARKET_PHASES[0].dur) - dt;
             if (state.marketTimer <= 0) {
                 const prevPhase = getMarketPhase();
                 if (prevPhase.id === 'recession' || prevPhase.id === 'slump') {
                     state.recessionsSurvived = (state.recessionsSurvived || 0) + 1;
+                    refreshQuestBadgeCache();
                 }
                 const roll = Math.random();
                 let nextIdx = 0;
-                if (roll < 0.25) nextIdx = 1;       // Boom
-                else if (roll < 0.50) nextIdx = 0;  // Normal
-                else if (roll < 0.80) nextIdx = 2;  // Recession
-                else nextIdx = 3;                   // Deep Slump
+                if (isEarlySafePeriod()) {
+                    nextIdx = roll < 0.45 ? 1 : 0; // 안정기 또는 호황기만 발생
+                } else {
+                    if (roll < 0.28) nextIdx = 1;       // Boom (28%)
+                    else if (roll < 0.60) nextIdx = 0;  // Normal (32%)
+                    else if (roll < 0.86) nextIdx = 2;  // Recession (26%)
+                    else nextIdx = 3;                   // Deep Slump (14%)
+                }
                 state.marketPhaseIdx = nextIdx;
                 const np = getMarketPhase();
                 state.marketTimer = np.dur;
@@ -3721,14 +4043,7 @@
                 processUtilityBill();
             }
 
-            // Periodic Progressive Corporate Tax Collection (Every 60s)
-            state.taxTimer = (state.taxTimer !== undefined ? state.taxTimer : TAX_CYCLE_SEC) - dt;
-            if (state.taxTimer <= 0) {
-                state.taxTimer = TAX_CYCLE_SEC;
-                processCorporateTax();
-            }
-
-            // Diamond Lab Production (Multiplied by Overdrive & Gem Surge Event)
+            // Diamond Lab Production
             if ((state.levels.gem_lab || 0) > 0) {
                 const cycle = getGemCycleSeconds();
                 const speedMult = getGemSpeedMult();
@@ -3805,7 +4120,20 @@
             updateAnimatedCharacterCanvases(now * 0.001);
             updateEndingSpaceScene(dt);
 
-            updateHUD();
+            // HUD 5fps 스로틀링 (성능 최적화)
+            hudTimer += dt;
+            if (hudTimer >= 0.2) {
+                hudTimer = 0;
+                updateHUD();
+            }
+
+            // 모달/인스펙터 실시간 동기화 (2fps)
+            modalSyncTimer += dt;
+            if (modalSyncTimer >= 0.5) {
+                modalSyncTimer = 0;
+                updateModalRealtime();
+            }
+
             saveTimer += dt;
             if (saveTimer >= 10) { saveTimer = 0; saveGame(true); }
         }
@@ -3816,7 +4144,9 @@
             if (hBtn) hBtn.textContent = state.hapticEnabled ? '📳' : '📴';
             bindEvents();
             init3D();
+            refreshQuestBadgeCache();
             updateHUD();
+            if (pendingOfflineReward) showOfflineModal(pendingOfflineReward);
             requestAnimationFrame(animate);
         });
     })();
